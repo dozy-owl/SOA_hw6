@@ -1,0 +1,6 @@
+confluent-kafka[avro,schemaregistry]==2.5.3
+fastavro
+requests
+cachetools
+cassandra-driver==3.29.2
+prometheus-client==0.20.0

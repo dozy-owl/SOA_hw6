@@ -1,0 +1,19 @@
+groups:
+  - name: warehouse
+    rules:
+      # consumer_lag берётся из самого consumer; kafka_consumergroup_lag — из kafka-exporter
+      # (работает, даже когда consumer остановлен и его /metrics недоступен)
+      - alert: ConsumerLagHigh
+        expr: max(consumer_lag) > 20 or max(kafka_consumergroup_lag{consumergroup="warehouse-state-consumer"}) > 20
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consumer lag above 20 events"
+      - alert: ConsumerDown
+        expr: up{job="consumer"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Consumer is not scrapeable"
